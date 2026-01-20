@@ -63,7 +63,7 @@ body {
   border-radius: 10px;
   background-color: rgb(71, 70, 69);
   cursor: pointer;
-  transition: 0.4 easy all;
+  transition: 0.1 easy all;
 }
 .btn:active {
   transform: scale(0.9);
