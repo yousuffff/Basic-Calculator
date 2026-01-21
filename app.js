@@ -13,7 +13,7 @@ display.textContent = currentValue || 0;
 keys.addEventListener("click", (e) => {
   // console.log(e.target.className)
   if (!e.target.classList.contains("btn")) return;
-  let value = e.target.textContent;
+  let value = e.target.dataset.value;
 
   if (currentValue === "Error") {
     currentValue = "";
@@ -37,6 +37,22 @@ keys.addEventListener("click", (e) => {
     return;
   }
 
+  //percentage
+
+  if (value === "%") {
+    if (currentValue === "") return;
+    let num = Number(currentValue);
+    if (previousValue && operator) {
+      const base = Number(previousValue);
+      if (operator === "+" || operator === "-") {
+        num = (base * num) / 100;
+      } else num = num / 100;
+    } else num = num / 100;
+
+    currentValue = num.toString();
+    display.textContent = currentValue;
+    return;
+  }
   //Number
   if (!isNaN(value)) {
     if (justCalculated) {
@@ -99,6 +115,10 @@ keys.addEventListener("click", (e) => {
     operator = "";
     display.textContent = currentValue || 0;
     justCalculated = false;
+  } else if (value === "c") {
+    if (justCalculated) return;
+    currentValue = currentValue.slice(0, -1);
+    display.textContent = currentValue || 0;
   }
 });
 document.addEventListener("keydown", (e) => {
@@ -111,9 +131,11 @@ document.addEventListener("keydown", (e) => {
   else if (key === ".") triggerBtn(".");
   else if (["+", "-", "*", "/"].includes(key)) triggerBtn(key);
   else if (key === "Enter") triggerBtn("=");
-  else if (key === "Backspace" || key === "Erase") triggerBtn("C");
+  else if (key === "Escape") triggerBtn("C");
+  else if (key === "Backspace") triggerBtn("c");
+  else if (key === "%") triggerBtn("%");
 });
 function triggerBtn(value) {
-  const button = btns.find((btn) => btn.textContent === value);
+  const button = btns.find((btn) => btn.dataset.value === value);
   if (button) button.click();
 }
